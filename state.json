@@ -122,14 +122,14 @@
     },
     "판타스틱 캠프닉|11월21일": {
       "카라반 01 (8.5평)": {
-        "open": false,
+        "open": true,
         "price": 170000,
         "discount": 0
       },
       "카라반 02 (8.5평)": {
-        "open": false,
+        "open": true,
         "price": 160000,
-        "discount": 0
+        "discount": 10000
       },
       "카라반 03 (11.5평)": {
         "open": true,
@@ -147,36 +147,36 @@
         "discount": 0
       },
       "글램핑02": {
-        "open": false,
+        "open": true,
         "price": 120000,
         "discount": 0
       },
       "글램핑03": {
-        "open": false,
-        "price": 150000,
+        "open": true,
+        "price": 120000,
         "discount": 0
       },
       "글램핑04": {
-        "open": false,
+        "open": true,
         "price": 120000,
         "discount": 0
       },
       "글램핑05": {
-        "open": false,
+        "open": true,
         "price": 120000,
         "discount": 0
       }
     },
     "판타스틱 캠프닉|11월28일": {
       "카라반 01 (8.5평)": {
-        "open": false,
-        "price": 200000,
+        "open": true,
+        "price": 170000,
         "discount": 0
       },
       "카라반 02 (8.5평)": {
-        "open": false,
-        "price": 190000,
-        "discount": 0
+        "open": true,
+        "price": 160000,
+        "discount": 10000
       },
       "카라반 03 (11.5평)": {
         "open": true,
@@ -194,23 +194,23 @@
         "discount": 0
       },
       "글램핑02": {
-        "open": false,
-        "price": 150000,
+        "open": true,
+        "price": 120000,
         "discount": 0
       },
       "글램핑03": {
-        "open": false,
-        "price": 150000,
+        "open": true,
+        "price": 120000,
         "discount": 0
       },
       "글램핑04": {
-        "open": false,
-        "price": 150000,
+        "open": true,
+        "price": 120000,
         "discount": 0
       },
       "글램핑05": {
-        "open": false,
-        "price": 150000,
+        "open": true,
+        "price": 120000,
         "discount": 0
       }
     }
