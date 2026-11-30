@@ -4,7 +4,7 @@ import sys
 from pathlib import Path
 
 from notify import send_telegram
-from sites import fetch_campnic, fetch_yeogi, fetch_yanolja
+from sites import fetch_campnic, fetch_yeogi, fetch_yanolja, today_tomorrow_kst
 
 CONFIG_PATH = Path(__file__).parent / "config.json"
 STATE_PATH = Path(__file__).parent / "state.json"
@@ -21,6 +21,12 @@ OPEN = "__open__"
 CAMP_KEY = "__camp__"
 
 
+def upcoming(dates: list[dict]) -> list[dict]:
+    """Drop watch dates whose check-in day has already passed (KST)."""
+    today = today_tomorrow_kst()[0]
+    return [d for d in dates if d.get("checkIn", today) >= today]
+
+
 def check_campnic(place: dict, state: dict, drop_percent: float) -> list[tuple[str, str]]:
     """Per-room watch of a camp reservation page for each date in place["dates"].
 
@@ -31,7 +37,7 @@ def check_campnic(place: dict, state: dict, drop_percent: float) -> list[tuple[s
     store_all = state.setdefault(CAMP_KEY, {})
     messages = []
 
-    for window in place.get("dates", []):
+    for window in upcoming(place.get("dates", [])):
         check_in, check_out = window["checkIn"], window["checkOut"]
         try:
             rooms = fetch_campnic(
@@ -138,7 +144,7 @@ def check_place(
     if "campnic" in place:
         return check_campnic(place, state, drop_percent)
     prices = state.setdefault(PRICES_KEY, {})
-    windows = ([{}] if place.get("checkTonight", True) else []) + place.get("dates", [])
+    windows = ([{}] if place.get("checkTonight", True) else []) + upcoming(place.get("dates", []))
 
     for window in windows:
         window_label = window.get("label")
